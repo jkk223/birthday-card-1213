@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9ecd4">
+  <title>想要生日礼物？先对个暗号</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./birthday.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <article class="card" aria-labelledby="opening-title">
+      <header class="card-header">
+        <span>礼物领取处</span>
+        <time datetime="2026-12-13">12.13</time>
+      </header>
+
+      <section class="intro screen" id="intro-screen">
+        <h1 class="birthday-greeting" id="opening-title" tabindex="-1">
+          <span class="greeting-confetti" aria-hidden="true"></span>
+          <span class="greeting-text">生日快乐</span>
+          <span class="greeting-confetti greeting-confetti-right" aria-hidden="true"></span>
+        </h1>
+        <div class="gift-art" aria-hidden="true">
+          <span class="star star-left">✦</span>
+          <span class="star star-right">✧</span>
+          <span class="star star-low">✦</span>
+          <div class="envelope">
+            <div class="letter-paper"></div>
+            <div class="envelope-pocket"></div>
+            <span class="envelope-seal">♥</span>
+          </div>
+          <img class="welcome-dog" src="./assets/golden-wave.gif" alt="" width="240" height="240">
+        </div>
+        <h2 class="intro-title">想要生日礼物？<br>先对个<span>暗号</span></h2>
+        <p class="intro-copy">通过考验即可获得礼物</p>
+        <button type="button" class="primary" id="start">开始</button>
+      </section>
+
+      <section class="quiz screen" id="quiz-screen" hidden>
+        <div class="quiz-top">
+          <p class="progress-label" id="progress-label"></p>
+          <div class="progress-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <h2 id="question-title" tabindex="-1"></h2>
+        <div id="options" class="options" role="group" aria-labelledby="question-title"></div>
+        <form class="quiz-fill" id="fill-answer" aria-labelledby="question-title" hidden>
+          <input id="fill-value" type="text" aria-label="通话时间" placeholder="输入通话时间" autocomplete="off" enterkeyhint="done" maxlength="60" required>
+          <button type="submit" class="primary" disabled>提交</button>
+        </form>
+        <form class="quiz-combination" id="combination-answer" aria-labelledby="question-title" hidden>
+          <fieldset>
+            <legend>系列</legend>
+            <div class="combination-choices">
+              <label><input type="radio" name="series" value="15" required><span>iPhone 15</span></label>
+              <label><input type="radio" name="series" value="16"><span>iPhone 16</span></label>
+              <label><input type="radio" name="series" value="17"><span>iPhone 17</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>版本</legend>
+            <div class="combination-choices">
+              <label><input type="radio" name="edition" value="standard" required><span>标准版</span></label>
+              <label><input type="radio" name="edition" value="plus"><span>Plus</span></label>
+              <label><input type="radio" name="edition" value="pro"><span>Pro</span></label>
+              <label><input type="radio" name="edition" value="pro-max"><span>Pro Max</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>容量</legend>
+            <div class="combination-choices">
+              <label><input type="radio" name="capacity" value="128" required><span>128 GB</span></label>
+              <label><input type="radio" name="capacity" value="256"><span>256 GB</span></label>
+              <label><input type="radio" name="capacity" value="512"><span>512 GB</span></label>
+              <label><input type="radio" name="capacity" value="1024"><span>1 TB</span></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="secondary combination-submit" disabled>提交组合</button>
+        </form>
+        <div id="feedback" class="feedback" role="status"></div>
+        <div class="actions">
+          <button type="button" class="secondary" id="quiz-back">返回</button>
+          <button type="button" class="primary" id="next" disabled>下一题</button>
+        </div>
+      </section>
+
+      <section class="passed screen" id="passed-screen" hidden>
+        <img class="celebration-dog" src="./assets/golden-celebration.gif" alt="" width="240" height="240">
+        <h2 id="passed-title" tabindex="-1"><span>考验通过，</span><br>请查收生日礼物</h2>
+        <button type="button" class="primary" id="claim-gift">查收礼物</button>
+      </section>
+
+      <section class="closing screen" id="closing-screen" hidden>
+        <div class="birthday-letter">
+          <p class="letter-date"><time datetime="2026-12-13">12 月 13 日</time></p>
+          <h2 id="closing-title" tabindex="-1">生日快乐！</h2>
+          <p>认识你以后，看到好玩的东西，我总会想「这个得发给你」。谢谢你愿意把日常分我一点，让我比想象中更快地 <span lang="en">move on</span> 了。有时候，咱俩默契得让我有点惊讶。开始觉得你是一个幽默有梗的奶蛙同好，后来发现其实你是个心思细腻敏感的包子呀。</p>
+          <p>新的一岁，祝你有空做自己喜欢的事，常遇到让你想立刻发消息分享的好事，每一天都开心。</p>
+          <div class="letter-signature" lang="en">From J</div>
+          <img src="./assets/golden-cake.gif" class="letter-dog" alt="" width="240" height="240">
+        </div>
+        <div class="gift-cards">
+          <div class="gift-card">
+            <div class="gift-card-inner">
+              <button type="button" class="gift-face gift-front" aria-expanded="false" aria-controls="gift-result-one">
+                <span class="gift-box" aria-hidden="true"></span>
+                <span class="gift-front-title">第一份礼物</span>
+                <span class="gift-front-hint">点一下，翻开</span>
+              </button>
+              <section class="gift-face gift-back" id="gift-result-one" aria-hidden="true" aria-labelledby="gift-title-one">
+                <h3 id="gift-title-one" tabindex="-1">第一份礼物</h3>
+                <figure class="gift-item">
+                  <img class="gift-image" src="./assets/gift-one.jpg" alt="泡在浴缸里的黄色解压按键" width="1320" height="1185">
+                  <figcaption>不选陶瓷奶蛋是为了用解压按键防止撕嘴皮谢谢</figcaption>
+                </figure>
+                <dl class="gift-pickup">
+                  <dt>取件码</dt>
+                  <dd>待填写</dd>
+                </dl>
+              </section>
+            </div>
+          </div>
+          <div class="gift-card">
+            <div class="gift-card-inner">
+              <button type="button" class="gift-face gift-front" aria-expanded="false" aria-controls="gift-result-two">
+                <span class="gift-box" aria-hidden="true"></span>
+                <span class="gift-front-title">第二份礼物</span>
+                <span class="gift-front-hint">点一下，翻开</span>
+              </button>
+              <section class="gift-face gift-back" id="gift-result-two" aria-hidden="true" aria-labelledby="gift-title-two">
+                <h3 id="gift-title-two" tabindex="-1">第二份礼物</h3>
+                <figure class="gift-item">
+                  <img class="gift-image" src="./assets/gift-two.png" alt="带有红色爱心和线条小狗图案的礼物" width="1008" height="708">
+                  <figcaption>好不容易选的实用礼物必须使用谢谢</figcaption>
+                </figure>
+                <dl class="gift-pickup">
+                  <dt>取件码</dt>
+                  <dd>待填写</dd>
+                </dl>
+              </section>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="secondary replay" id="restart">再玩一次</button>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
