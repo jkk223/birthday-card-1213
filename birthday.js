@@ -44,6 +44,7 @@ const progressLabel = document.querySelector("#progress-label");
 const progressBars = [...document.querySelectorAll(".progress-bars span")];
 const answers = new Array(questions.length).fill(null);
 const feedbackStickers = new Map();
+const feedbackWithPreview = new Set(["golden-angry", "golden-paws"]);
 let questionIndex = 0;
 
 function showScreen(id) {
@@ -77,6 +78,10 @@ function getFeedbackSticker(dog) {
   const image = new Image(68, 68);
   image.alt = "";
   image.fetchPriority = "low";
+  if (feedbackWithPreview.has(dog)) {
+    sticker.dataset.preview = dog;
+    image.addEventListener("load", () => delete sticker.dataset.preview, { once: true });
+  }
   image.addEventListener("error", () => feedbackStickers.delete(dog), { once: true });
   sticker.append(webp, image);
   feedbackStickers.set(dog, sticker);
@@ -195,7 +200,12 @@ function setGiftRevealed(card, isRevealed) {
   result.setAttribute("aria-hidden", String(!isRevealed));
 }
 
-window.addEventListener("load", () => preloadQuestionStickers(0), { once: true });
+window.addEventListener("load", () => {
+  preloadQuestionStickers(0);
+  for (const dog of feedbackWithPreview) {
+    getFeedbackSticker(dog);
+  }
+}, { once: true });
 document.querySelector("#start").addEventListener("click", () => showQuestion(0));
 fillInput.addEventListener("input", () => {
   answers[questionIndex] = { value: fillInput.value, submitted: false };
