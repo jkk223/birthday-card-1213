@@ -38,9 +38,12 @@ const feedback = document.querySelector("#feedback");
 const questionTitle = document.querySelector("#question-title");
 const next = document.querySelector("#next");
 const giftCards = document.querySelectorAll(".gift-card");
+const celebrationDog = document.querySelector(".celebration-dog");
+const letterDog = document.querySelector(".letter-dog");
 const progressLabel = document.querySelector("#progress-label");
 const progressBars = [...document.querySelectorAll(".progress-bars span")];
 const answers = new Array(questions.length).fill(null);
+const feedbackStickers = new Map();
 let questionIndex = 0;
 
 function showScreen(id) {
@@ -61,17 +64,40 @@ function updateAnswer(selectedIndex) {
   showFeedback(selected);
 }
 
-function showFeedback(response) {
-  const asset = "./assets/" + response.dog;
+function getFeedbackSticker(dog) {
+  const existing = feedbackStickers.get(dog);
+  if (existing) return existing;
+
+  const asset = "./assets/" + dog;
   const sticker = document.createElement("picture");
   sticker.className = "sticker";
   const webp = document.createElement("source");
   webp.type = "image/webp";
-  webp.srcset = asset + ".webp";
+  webp.srcset = asset + ".webp?v=3";
   const image = new Image(68, 68);
   image.alt = "";
+  image.fetchPriority = "low";
+  image.addEventListener("error", () => feedbackStickers.delete(dog), { once: true });
   sticker.append(webp, image);
+  feedbackStickers.set(dog, sticker);
   image.src = asset + ".gif";
+  return sticker;
+}
+
+function preloadQuestionStickers(index) {
+  const question = questions[index];
+  if (!question) return;
+
+  const pair = question.fill ?? question.combination;
+  const responses = question.options ?? [pair.correct, pair.incorrect];
+  for (const response of responses) {
+    getFeedbackSticker(response.dog);
+  }
+}
+
+function showFeedback(response) {
+  const sticker = getFeedbackSticker(response.dog);
+  sticker.querySelector("img").fetchPriority = "high";
   const reply = document.createElement("p");
   reply.textContent = response.reply;
   feedback.replaceChildren(sticker, reply);
@@ -134,6 +160,9 @@ function showQuestion(index) {
     renderOptions(question.options, saved);
   }
   showScreen("quiz-screen");
+  preloadQuestionStickers(index);
+  preloadQuestionStickers(index + 1);
+  celebrationDog.loading = "eager";
 }
 
 function renderOptions(questionOptions, saved) {
@@ -166,6 +195,7 @@ function setGiftRevealed(card, isRevealed) {
   result.setAttribute("aria-hidden", String(!isRevealed));
 }
 
+window.addEventListener("load", () => preloadQuestionStickers(0), { once: true });
 document.querySelector("#start").addEventListener("click", () => showQuestion(0));
 fillInput.addEventListener("input", () => {
   answers[questionIndex] = { value: fillInput.value, submitted: false };
@@ -201,7 +231,9 @@ next.addEventListener("click", () => {
   if (questionIndex + 1 < questions.length) {
     showQuestion(questionIndex + 1);
   } else {
+    celebrationDog.fetchPriority = "high";
     showScreen("passed-screen");
+    letterDog.loading = "eager";
   }
 });
 document.querySelector("#claim-gift").addEventListener("click", () => showScreen("closing-screen"));

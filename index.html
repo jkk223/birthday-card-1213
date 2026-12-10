@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f9ecd4">
   <title>想要生日礼物？先对个暗号</title>
   <link rel="stylesheet" href="./styles.css?v=2">
-  <script src="./birthday.js?v=2" defer></script>
+  <script src="./birthday.js?v=3" defer></script>
 </head>
 <body>
   <main class="page">
@@ -91,7 +91,7 @@
       <section class="passed screen" id="passed-screen" hidden>
         <picture class="sticker">
           <source srcset="./assets/golden-celebration.webp" type="image/webp">
-          <img class="celebration-dog" src="./assets/golden-celebration.gif" alt="" width="240" height="240" loading="lazy">
+          <img class="celebration-dog" src="./assets/golden-celebration.gif" alt="" width="240" height="240" loading="lazy" fetchpriority="low">
         </picture>
         <h2 id="passed-title" tabindex="-1"><span>考验通过，</span><br>请查收生日礼物</h2>
         <button type="button" class="primary" id="claim-gift">查收礼物</button>
@@ -106,7 +106,7 @@
           <div class="letter-signature" lang="en">From J</div>
           <picture class="sticker">
             <source srcset="./assets/golden-cake.webp" type="image/webp">
-            <img class="letter-dog" src="./assets/golden-cake.gif" alt="" width="240" height="240" loading="lazy">
+            <img class="letter-dog" src="./assets/golden-cake.gif" alt="" width="240" height="240" loading="lazy" fetchpriority="low">
           </picture>
         </div>
         <div class="gift-cards">
