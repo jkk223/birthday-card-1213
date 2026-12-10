@@ -62,9 +62,16 @@ function updateAnswer(selectedIndex) {
 }
 
 function showFeedback(response) {
-  const sticker = new Image(68, 68);
-  sticker.src = "./assets/" + response.dog + ".gif";
-  sticker.alt = "";
+  const asset = "./assets/" + response.dog;
+  const sticker = document.createElement("picture");
+  sticker.className = "sticker";
+  const webp = document.createElement("source");
+  webp.type = "image/webp";
+  webp.srcset = asset + ".webp";
+  const image = new Image(68, 68);
+  image.alt = "";
+  sticker.append(webp, image);
+  image.src = asset + ".gif";
   const reply = document.createElement("p");
   reply.textContent = response.reply;
   feedback.replaceChildren(sticker, reply);

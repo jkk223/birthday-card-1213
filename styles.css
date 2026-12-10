@@ -380,7 +380,9 @@ h1:focus, h2:focus { outline: none; }
 }
 
 .feedback:empty { visibility: hidden; }
-.feedback img { flex: 0 0 68px; width: 68px; height: 68px; object-fit: contain; }
+.sticker { display: block; }
+.feedback .sticker { flex: 0 0 68px; }
+.feedback img { display: block; width: 68px; height: 68px; object-fit: contain; }
 .feedback p { font-size: 1rem; }
 
 .actions { display: grid; grid-template-columns: auto 1fr; gap: 9px; margin-top: 14px; }
